@@ -1,0 +1,12 @@
+scikit-learn
+pandas
+numpy
+mlflow
+joblib
+pytest
+pytest-cov
+black
+isort
+flake8
+mypy
+pre-commit
