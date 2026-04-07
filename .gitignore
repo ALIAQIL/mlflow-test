@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.coverage
+htmlcov/
+.pytest_cache/
+*.pkl
+models/
+logs/
+.eggs/
+*.egg-info/
+dist/
+build/
