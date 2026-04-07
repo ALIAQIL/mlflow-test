@@ -1,8 +1,9 @@
-import pytest
+import os
+import sys
+
 import numpy as np
 import pandas as pd
-import sys
-import os
+import pytest
 
 sys.path.insert(0, os.path.abspath("."))
 

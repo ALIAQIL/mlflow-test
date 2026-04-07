@@ -1,9 +1,9 @@
-import pytest
-import numpy as np
-import sys
 import os
+import sys
 
 sys.path.insert(0, os.path.abspath("."))
+
+import numpy as np
 
 from src.evaluate import compute_metrics
 
@@ -47,6 +47,6 @@ class TestComputeMetrics:
         y_p = np.array([0, 1, 0, 1])
         y_pr = np.array([0.1, 0.9, 0.2, 0.8])
         metrics = compute_metrics(y_t, y_p, y_pr)
-        assert required.issubset(set(metrics.keys())), (
-            f"Clés manquantes : {required - set(metrics.keys())}"
-        )
+        assert required.issubset(
+            set(metrics.keys())
+        ), f"Clés manquantes : {required - set(metrics.keys())}"

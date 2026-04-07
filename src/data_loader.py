@@ -11,6 +11,8 @@ Fonctionnalites :
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -20,7 +22,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import RANDOM_STATE, TARGET_COLUMN, TEST_SIZE
 
 
@@ -102,7 +103,5 @@ def build_preprocessor(feature_names: list[str]) -> ColumnTransformer:
             ("scaler", StandardScaler()),
         ]
     )
-    preprocessor = ColumnTransformer(
-        transformers=[("num", numeric_transformer, numeric_features)]
-    )
+    preprocessor = ColumnTransformer(transformers=[("num", numeric_transformer, numeric_features)])
     return preprocessor

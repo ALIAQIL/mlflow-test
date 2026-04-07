@@ -1,14 +1,14 @@
-import pytest
-import numpy as np
-import joblib
-import sys
 import os
+import sys
 
 sys.path.insert(0, os.path.abspath("."))
 
-from sklearn.pipeline import Pipeline
+import joblib
+import numpy as np
 from sklearn.ensemble import RandomForestClassifier
-from src.data_loader import preprocess_data, build_preprocessor
+from sklearn.pipeline import Pipeline
+
+from src.data_loader import build_preprocessor
 
 
 def build_test_pipeline(X_train, feature_names):
@@ -34,9 +34,9 @@ class TestPipelineStructure:
         pipeline = build_test_pipeline(X_train, feature_names)
         pipeline.fit(X_train, y_train)
         y_pred = pipeline.predict(X_test)
-        assert set(np.unique(y_pred)).issubset({0, 1}), (
-            f"predict() retourne des valeurs inattendues : {set(np.unique(y_pred))}"
-        )
+        assert set(np.unique(y_pred)).issubset(
+            {0, 1}
+        ), f"predict() retourne des valeurs inattendues : {set(np.unique(y_pred))}"
 
     def test_pipeline_predict_proba_shape(self, split_data):
         X_train, X_test, y_train, _, feature_names = split_data
@@ -53,9 +53,9 @@ class TestPipelineStructure:
         model_path = tmp_path / "test_model.pkl"
         joblib.dump(pipeline, model_path)
         loaded = joblib.load(model_path)
-        assert isinstance(loaded, Pipeline), (
-            f"Chargé type={type(loaded)}, attendu Pipeline (bug sauvegarde)"
-        )
+        assert isinstance(
+            loaded, Pipeline
+        ), f"Chargé type={type(loaded)}, attendu Pipeline (bug sauvegarde)"
         assert "preprocessing" in loaded.named_steps
 
 
@@ -65,9 +65,7 @@ class TestNoDataLeakage:
         pipeline = build_test_pipeline(X_train, feature_names)
         pipeline.fit(X_train, y_train)
         scaler = (
-            pipeline.named_steps["preprocessing"]
-            .named_transformers_["num"]
-            .named_steps["scaler"]
+            pipeline.named_steps["preprocessing"].named_transformers_["num"].named_steps["scaler"]
         )
         for i in range(X_train.shape[1]):
             expected = X_train[:, i].mean()

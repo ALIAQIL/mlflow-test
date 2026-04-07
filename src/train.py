@@ -8,11 +8,12 @@ et sauvegarde le pipeline entier (pas seulement le classifieur).
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import joblib
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.pipeline import Pipeline
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import MODELS_DIR, RANDOM_STATE
 from src.data_loader import build_preprocessor
 

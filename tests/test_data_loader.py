@@ -1,12 +1,11 @@
-import pytest
-import numpy as np
-import sys
 import os
+import sys
 
 sys.path.insert(0, os.path.abspath("."))
 
-from src.data_loader import preprocess_data, build_preprocessor
-from config import TARGET_COLUMN
+import numpy as np
+
+from src.data_loader import preprocess_data
 
 
 class TestZeroReplacement:
@@ -21,24 +20,23 @@ class TestZeroReplacement:
         for col in zero_invalid:
             if col in df.columns:
                 df[col] = df[col].replace(0, np.nan).fillna(df[col].median())
-        assert (df["Glucose"] > 0).all(), (
-            "Des zéros persistent dans Glucose après remplacement"
-        )
+        assert (df["Glucose"] > 0).all(), "Des zéros persistent dans Glucose après remplacement"
 
     def test_output_types_are_numeric(self, df_with_zeros):
         X_train, X_test, y_train, y_test, _ = preprocess_data(df_with_zeros.copy())
-        assert X_train.dtype in [np.float32, np.float64], (
-            f"X_train dtype inattendu : {X_train.dtype}"
-        )
+        assert X_train.dtype in [
+            np.float32,
+            np.float64,
+        ], f"X_train dtype inattendu : {X_train.dtype}"
 
 
 class TestTrainTestSplit:
     def test_split_sizes(self, split_data):
         X_train, X_test, y_train, y_test, _ = split_data
         total = len(X_train) + len(X_test)
-        assert abs(len(X_train) / total - 0.8) < 0.02, (
-            f"Ratio train attendu 0.80, obtenu {len(X_train) / total:.2f}"
-        )
+        assert (
+            abs(len(X_train) / total - 0.8) < 0.02
+        ), f"Ratio train attendu 0.80, obtenu {len(X_train) / total:.2f}"
 
     def test_stratified_split_class_balance(self, sample_df):
         from src.data_loader import preprocess_data
@@ -59,13 +57,13 @@ class TestTrainTestSplit:
         train_set = set(map(tuple, X_train))
         test_set = set(map(tuple, X_test))
         overlap = train_set & test_set
-        assert len(overlap) == 0, (
-            f"{len(overlap)} observations dans train ET test (fuite potentielle)"
-        )
+        assert (
+            len(overlap) == 0
+        ), f"{len(overlap)} observations dans train ET test (fuite potentielle)"
 
     def test_target_is_binary(self, split_data):
         _, _, y_train, y_test, _ = split_data
         unique = set(np.unique(y_train)) | set(np.unique(y_test))
-        assert unique.issubset({0, 1}), (
-            f"Valeurs cible inattendues : {unique} — verifier TARGET_COLUMN"
-        )
+        assert unique.issubset(
+            {0, 1}
+        ), f"Valeurs cible inattendues : {unique} — verifier TARGET_COLUMN"

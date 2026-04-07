@@ -1,9 +1,8 @@
-import numpy as np
 from sklearn.datasets import fetch_openml
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 
 dataset = fetch_openml("diabetes", version=1, as_frame=True, parser="auto")
 df = dataset.frame.copy()
@@ -13,9 +12,7 @@ feature_names = [c for c in df.columns if c != "Outcome"]
 X = df[feature_names].values
 y = df["Outcome"].values
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
